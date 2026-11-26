@@ -119,7 +119,7 @@ const buildInfo = (title: string): React.ReactNode[] => [
   <Y>-----------</Y>,
   <Y>ABOUT</Y>,
   config.name,
-  'SDE @ AWS',
+  'SWE @ Amazon Leo',
   "B.S. CS @ CSUN '21",
   <Y>-----------</Y>,
   <Y>CONTACT</Y>,

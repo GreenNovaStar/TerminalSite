@@ -37,14 +37,16 @@ export const portfolio = async (args: string[]): Promise<string> => {
 // About
 export const about = async (
   args: string[],
-): Promise<string> => `Hi, I'm ${config.name} — a Software Development Engineer at Amazon Web Services.
+): Promise<string> => `Hi, I'm ${config.name} — a software engineer with 4+ years at Amazon.
 
-I currently build AI-powered migration assessment agents on the AWS Transform
-team. Previously, I worked on AWS Transfer Family where I led AS2 protocol
-certifications and built the B2B Data Interchange console.
+I currently work on satellite network test automation at Amazon Leo, building
+serverless test orchestration and CI/CD pipelines. Before that, I built
+AI-powered migration assessment agents on AWS Transform, and worked on AWS
+Transfer Family, where I led AS2 protocol certifications and built the B2B
+Data Interchange console.
 
 I enjoy working across the stack — from React frontends to distributed cloud
-services — and I'm always looking for interesting problems to solve.
+services and LLM agents — and I'm always looking for interesting problems.
 
 You're on my terminal site. For the full experience, type 'portfolio' or
 visit ${config.portfolio_url}.
@@ -59,13 +61,13 @@ Get to know me:
 
 // Whoami-style one-liner
 export const whois = async (args: string[]): Promise<string> =>
-  `${config.name} — Software Development Engineer @ AWS. Type 'about' for more.`;
+  `${config.name} — Software I&T Engineer II @ Amazon Leo. Type 'about' for more.`;
 
 // Education
 export const education = async (args: string[]): Promise<string> => `EDUCATION
   ══════════════════════════════════════════════════════
-  B.S. Computer Science
-  California State University, Northridge (CSUN) — 2021`;
+  B.S. Computer Science | GPA: 3.70
+  California State University, Northridge (CSUN) — Dec 2021`;
 
 // Tools & setup
 export const uses = async (args: string[]): Promise<string> => `WHAT I USE
@@ -73,8 +75,8 @@ export const uses = async (args: string[]): Promise<string> => `WHAT I USE
   Editor    VS Code
   Languages TypeScript, Python, Java
   Frontend  React, Tailwind CSS
-  Cloud     AWS (Lambda, ECS, DynamoDB, S3)
-  AI/ML     Strands Agents
+  Cloud     AWS (Lambda, Step Functions, SQS, ECS, DynamoDB, S3)
+  AI/LLM    Amazon Bedrock, Strands Agents
   Shell     zsh`;
 
 // Command history

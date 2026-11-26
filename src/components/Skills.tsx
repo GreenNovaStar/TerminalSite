@@ -8,7 +8,7 @@ interface SkillCategory {
 const categories: SkillCategory[] = [
   {
     name: 'Languages',
-    items: ['Java', 'JavaScript', 'TypeScript', 'Python', 'SQL'],
+    items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL (MySQL)'],
   },
   {
     name: 'Frontend',
@@ -17,28 +17,40 @@ const categories: SkillCategory[] = [
   {
     name: 'Cloud',
     items: [
-      'AWS CDK',
-      'CloudFormation',
-      'CloudWatch',
+      'Lambda',
+      'Step Functions',
+      'SQS',
+      'S3',
       'DynamoDB',
       'EC2',
       'ECS Fargate',
       'EventBridge',
-      'Lambda',
-      'SQS',
+      'OpenSearch',
+      'CloudWatch',
     ],
   },
   {
-    name: 'AI/ML',
-    items: ['Strands Agents'],
+    name: 'AI/LLM',
+    items: [
+      'Amazon Bedrock',
+      'Strands Agents',
+      'Prompt Engineering',
+      'LLM Agent Evaluation',
+    ],
   },
   {
-    name: 'Tools',
-    items: ['Git', 'Docker', 'Linux', 'MySQL', 'REST APIs', 'CI/CD'],
+    name: 'DevOps',
+    items: ['CI/CD', 'AWS CDK', 'CloudFormation', 'Docker', 'Git', 'Linux'],
   },
   {
     name: 'Testing',
-    items: ['pytest', 'Jest', 'JUnit'],
+    items: [
+      'IXIA (IxNetwork RESTpy)',
+      'pytest',
+      'JUnit',
+      'Jest',
+      'Integration & E2E Testing',
+    ],
   },
 ];
 

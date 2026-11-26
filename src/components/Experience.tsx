@@ -10,26 +10,38 @@ interface Role {
 
 const roles: Role[] = [
   {
-    company: 'Amazon Web Services',
-    title: 'SDE, AWS Transform',
-    date: 'Jan 2026 - Present',
-    location: 'Boston, MA',
+    company: 'Amazon Leo',
+    title: 'Software I&T Engineer II (SDE in Test)',
+    date: 'Aug 2026 - Present',
+    location: 'Northridge, CA',
     bullets: [
-      'Building AI-powered migration assessment agents using Strands Agents',
-      'Developing compute and business agents for migration cost analysis',
-      'Implementing agent evaluation framework for quality validation',
+      'Scaling serverless test orchestration (SQS, Step Functions, Lambda) from 1 to 4 antennas',
+      'Automating IXIA network testing in Python (IxNetwork RESTpy) across the full test suite',
+      'Consolidated 3 redundant CI/CD pipelines into one automated CDK pipeline',
     ],
   },
   {
     company: 'Amazon Web Services',
-    title: 'SDE, AWS Transfer Family',
-    date: 'July 2022 - December 2025',
+    title: 'SDE II, AWS Transform',
+    date: 'Jan 2026 - Aug 2026',
+    location: 'Boston, MA',
+    bullets: [
+      'Built compute and cloud economics agents (Strands Agents) for VMware-to-AWS assessment',
+      'Developed EC2 rightsizing with configurable region, pricing model, and licensing costs',
+      'Built rubric-based evaluation gate across 60 scenarios to block regressions',
+    ],
+  },
+  {
+    company: 'Amazon Web Services',
+    title: 'SDE I, AWS Transfer Family',
+    date: 'Jul 2022 - Dec 2025',
     location: 'Santa Monica, CA',
     bullets: [
-      'Led 5 Drummond AS2 interoperability certifications',
-      'Built B2B Data Interchange console (React/Redux)',
-      'Shipped AI-powered Generative Mapping for EDI transformation',
-      'Designed AS2 scalability and large file restart capabilities',
+      'Shipped Generative Mapping (Amazon Bedrock), cutting manual EDI mapping time by 80%',
+      'Designed AS2 transfer recovery, enabling removal of the 1 GB file size limit',
+      'Raised AS2 send throughput from 3 to 100 TPS per connector',
+      'Built the B2B Data Interchange console (React/Redux) through GA',
+      'Led 5 Drummond AS2 interoperability certifications across 21 vendors',
     ],
   },
 ];
