@@ -36,7 +36,9 @@ Type `help` in the terminal for the full list, or `man <command>` for a one-line
 
 Plus the usual shell gags: `ls`, `cd`, `pwd`, `echo`, `date`, `sudo`, `vim`, `cowsay`, `fortune`, `sl`, `matrix`, and more.
 
-**Keys:** `Tab` completes commands (and lists matches when ambiguous), `↑`/`↓` recall previous commands, `Ctrl+L` clears, `Ctrl+C` cancels the current line.
+**Keys:** `Tab` completes commands (and lists matches when ambiguous), `↑`/`↓` recall previous commands (saved across visits), `Ctrl+L` clears, `Ctrl+C` cancels the current line.
+
+**Links:** add `?cmd=<command>` to run a command on load, e.g. [`?cmd=projects`](https://terminal.brianyip.dev/?cmd=projects) or `?cmd=theme+nord`. Only commands that just print output are allowed (see `src/utils/deepLink.ts`).
 
 ## Customization
 
