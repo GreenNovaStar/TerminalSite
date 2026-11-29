@@ -20,8 +20,9 @@ export const History: React.FC<{ history: Array<HistoryInterface> }> = ({
           <p
             className="whitespace-pre-wrap mb-2"
             style={{ lineHeight: 'normal' }}
-            dangerouslySetInnerHTML={{ __html: entry.output }}
-          />
+          >
+            {entry.output}
+          </p>
         ) : (
           <div className="mb-2">{entry.output}</div>
         )}

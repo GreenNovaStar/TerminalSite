@@ -1,4 +1,5 @@
 import React from 'react';
+import config from '../../config.json';
 
 interface Project {
   name: string;
@@ -78,11 +79,11 @@ export const Projects: React.FC = () => (
       {'  See more on my portfolio: '}
       <a
         className="text-light-blue dark:text-dark-blue underline"
-        href="https://brianyip.dev"
+        href={config.portfolio_url}
         target="_blank"
         rel="noopener noreferrer"
       >
-        brianyip.dev
+        {config.portfolio_url.replace(/^https?:\/\//, '')}
       </a>
     </div>
   </div>

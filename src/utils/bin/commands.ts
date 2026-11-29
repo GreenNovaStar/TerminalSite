@@ -1,19 +1,21 @@
 // List of commands that do not require API calls
 
-import * as bin from './index';
 import config from '../../../config.json';
 import { getCommandHistory } from '../commandHistory';
+import { getCommandNames } from '../commandExists';
+
+// Opens external links without giving the new page a handle to this window.
+const openExternal = (url: string) => {
+  window.open(url, '_blank', 'noopener,noreferrer');
+};
 
 // Help
 export const help = async (args: string[]): Promise<string> => {
+  const names = getCommandNames();
   let c = '';
-  for (let i = 1; i <= Object.keys(bin).sort().length; i++) {
-    if (i % 7 === 0) {
-      c += `${Object.keys(bin).sort()[i - 1]}\n`;
-    } else {
-      c += `${Object.keys(bin).sort()[i - 1]} `;
-    }
-  }
+  names.forEach((name, i) => {
+    c += (i + 1) % 7 === 0 ? `${name}\n` : `${name} `;
+  });
   return `Welcome! Here are all the available commands:
 \n${c}\n
 [tab]: trigger completion.
@@ -24,13 +26,13 @@ Type 'sumfetch' to display summary.
 
 // Redirection
 export const repo = async (args: string[]): Promise<string> => {
-  window.open(`${config.repo}`);
+  openExternal(config.repo);
   return 'Opening Github repository...';
 };
 
 // Portfolio
 export const portfolio = async (args: string[]): Promise<string> => {
-  window.open(`${config.portfolio_url}`, '_blank');
+  openExternal(config.portfolio_url);
   return `Opening portfolio at ${config.portfolio_url}...`;
 };
 
@@ -91,7 +93,7 @@ export const history = async (args: string[]): Promise<string> => {
 };
 
 // Optional one-line descriptions for `man`. This is just flavor text — the set
-// of valid commands is always derived from `bin` (see below), so adding a new
+// of valid commands is always derived from `bin` (see getCommandNames), so adding a new
 // command needs no edit here; it will work in `man` with a generic message
 // until you add a description.
 const descriptions: Record<string, string> = {
@@ -137,16 +139,12 @@ const descriptions: Record<string, string> = {
   whois: 'Print a one-line bio.',
 };
 
-// The authoritative command set: everything exported to `bin`, plus 'clear'
-// (which is handled directly in the shell, not as a bin command).
-const knownCommands = (): string[] => ['clear', ...Object.keys(bin)];
-
 export const man = async (args: string[]): Promise<string> => {
   const name = args[0]?.toLowerCase();
   if (!name) {
     return 'What manual page do you want? Usage: man [command]';
   }
-  if (knownCommands().indexOf(name) === -1) {
+  if (!getCommandNames().includes(name)) {
     return `No manual entry for ${name}. Type 'help' to see available commands.`;
   }
   return `${name} - ${descriptions[name] ?? 'No description available.'}`;
@@ -168,7 +166,7 @@ export { contactCommand as contact } from './contactCommand';
 export { themeCommand as theme } from './themeCommand';
 
 export const resume = async (args: string[]): Promise<string> => {
-  window.open(`${config.resume_url}`);
+  openExternal(config.resume_url);
   return 'Opening resume...';
 };
 
@@ -179,26 +177,28 @@ export const email = async (args: string[]): Promise<string> => {
 };
 
 export const github = async (args: string[]): Promise<string> => {
-  window.open(`https://github.com/${config.social.github}/`);
+  openExternal(`https://github.com/${config.social.github}/`);
 
   return 'Opening github...';
 };
 
 export const linkedin = async (args: string[]): Promise<string> => {
-  window.open(`https://www.linkedin.com/in/${config.social.linkedin}/`);
+  openExternal(`https://www.linkedin.com/in/${config.social.linkedin}/`);
 
   return 'Opening linkedin...';
 };
 
 // Search
 export const google = async (args: string[]): Promise<string> => {
-  window.open(`https://google.com/search?q=${args.join(' ')}`);
-  return `Searching google for ${args.join(' ')}...`;
+  const query = args.join(' ');
+  openExternal(`https://google.com/search?q=${encodeURIComponent(query)}`);
+  return `Searching google for ${query}...`;
 };
 
 export const duckduckgo = async (args: string[]): Promise<string> => {
-  window.open(`https://duckduckgo.com/?q=${args.join(' ')}`);
-  return `Searching duckduckgo for ${args.join(' ')}...`;
+  const query = args.join(' ');
+  openExternal(`https://duckduckgo.com/?q=${encodeURIComponent(query)}`);
+  return `Searching duckduckgo for ${query}...`;
 };
 
 // Typical linux commands
@@ -235,7 +235,7 @@ export const emacs = async (args?: string[]): Promise<string> =>
   `you know what? just use vscode.`;
 
 export const sudo = async (args?: string[]): Promise<string> => {
-  window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank'); // ...I'm sorry
+  openExternal('https://www.youtube.com/watch?v=dQw4w9WgXcQ'); // ...I'm sorry
   return `Permission denied: with little power comes... no responsibility? `;
 };
 
@@ -253,14 +253,12 @@ const fortunes: string[] = [
 ];
 
 export const fortune = async (args?: string[]): Promise<string> => {
-  const i = Math.floor(new Date().getTime() / 1000) % fortunes.length;
+  const i = Math.floor(Math.random() * fortunes.length);
   return fortunes[i];
 };
 
 export const cowsay = async (args: string[]): Promise<string> => {
-  const text = (args.join(' ') || 'moo')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  const text = args.join(' ') || 'moo';
   const top = ` ${'_'.repeat(text.length + 2)}`;
   const bottom = ` ${'-'.repeat(text.length + 2)}`;
   return `${top}

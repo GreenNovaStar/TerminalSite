@@ -48,7 +48,6 @@ const App = () => {
               inputRef={inputRef}
               containerRef={containerRef}
               command={command}
-              history={history}
               lastCommandIndex={lastCommandIndex}
               setCommand={setCommand}
               setHistory={setHistory}

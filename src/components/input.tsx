@@ -1,5 +1,6 @@
 import React from 'react';
 import { commandExists } from '../utils/commandExists';
+import { getCommandHistory } from '../utils/commandHistory';
 import { shell } from '../utils/shell';
 import { handleTabCompletion } from '../utils/tabCompletion';
 import { Ps1 } from './Ps1';
@@ -8,7 +9,6 @@ export const Input = ({
   inputRef,
   containerRef,
   command,
-  history,
   lastCommandIndex,
   setCommand,
   setHistory,
@@ -16,9 +16,8 @@ export const Input = ({
   clearHistory,
 }) => {
   const onSubmit = async (event: React.KeyboardEvent<HTMLInputElement>) => {
-    const commands: [string] = history
-      .map((entry) => entry.command)
-      .filter((entry: string) => entry);
+    // Read from the session log, not on-screen history, so `clear` keeps recall.
+    const commands = getCommandHistory();
 
     if (event.key === 'c' && event.ctrlKey) {
       event.preventDefault();
@@ -34,7 +33,7 @@ export const Input = ({
 
     if (event.key === 'Tab') {
       event.preventDefault();
-      handleTabCompletion(command, setCommand);
+      handleTabCompletion(command, setCommand, setHistory);
     }
 
     if (event.key === 'Enter' || event.code === '13') {

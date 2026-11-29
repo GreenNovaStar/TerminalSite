@@ -1,6 +1,8 @@
 import * as bin from './bin';
 
-export const commandExists = (command: string) => {
-  const commands = ['clear', ...Object.keys(bin)];
-  return commands.indexOf(command.split(' ')[0].toLowerCase()) !== -1;
-};
+// 'clear' is handled directly by the shell rather than exported from bin.
+export const getCommandNames = (): string[] =>
+  ['clear', ...Object.keys(bin)].sort();
+
+export const commandExists = (command: string) =>
+  getCommandNames().includes(command.split(' ')[0].toLowerCase());
