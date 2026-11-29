@@ -293,8 +293,7 @@ export const matrix = async (
   (the terminal has you)`;
 
 // Banner
-export const banner = (args?: string[]): string => `
-  ███████████             ███                          █████ █████  ███
+const fullBanner = `  ███████████             ███                          █████ █████  ███
  ░░███░░░░░███           ░░░                          ░░███ ░░███  ░░░
   ░███    ░███ ████████  ████   ██████   ████████      ░░███ ███   ████  ████████
   ░██████████ ░░███░░███░░███  ░░░░░███ ░░███░░███      ░░█████   ░░███ ░░███░░███
@@ -304,7 +303,22 @@ export const banner = (args?: string[]): string => `
  ░░░░░░░░░░░  ░░░░░     ░░░░░  ░░░░░░░░ ░░░░ ░░░░░       ░░░░░    ░░░░░  ░███░░░
                                                                          ░███
                                                                          █████
-                                                                        ░░░░░
+                                                                        ░░░░░`;
+
+const compactBanner = [
+  '  ___     _            __   ___',
+  ' | _ )_ _(_)__ _ _ _   \\ \\ / (_)_ __',
+  " | _ \\ '_| / _` | ' \\   \\ V /| | '_ \\",
+  ' |___/_| |_\\__,_|_||_|   |_| |_| .__/',
+  '                               |_|',
+].join('\n');
+
+// The full art needs ~85 columns (about 900px); narrower screens would have
+// to scroll sideways, so they get a compact version.
+const FULL_BANNER_QUERY = '(min-width: 1024px)';
+
+export const banner = (args?: string[]): string => `
+${window.matchMedia(FULL_BANNER_QUERY).matches ? fullBanner : compactBanner}
 Type 'help' to see the list of available commands.
 Type 'sumfetch' to display summary.
 Type 'experience' to see my work experience.
