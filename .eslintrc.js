@@ -39,10 +39,6 @@ module.exports = {
     // are fine here.
     'react/no-array-index-key': 'off',
 
-    // The terminal renders command output as HTML on purpose (see History.tsx),
-    // and command handlers legitimately touch window / external APIs.
-    'react/no-danger': 'off',
-
     // A terminal prompt should grab focus on load.
     'jsx-a11y/no-autofocus': 'off',
     'jsx-a11y/no-static-element-interactions': 'off',

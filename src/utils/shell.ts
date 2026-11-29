@@ -24,8 +24,13 @@ export const shell = async (
       `shell: command not found: ${args[0]}. Try 'help' to get started.`,
     );
   } else {
-    const output = await bin[args[0]](args.slice(1));
-    setHistory(output);
+    try {
+      const output = await bin[args[0]](args.slice(1));
+      setHistory(output);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setHistory(`shell: ${args[0]}: ${message}`);
+    }
   }
 
   setCommand('');

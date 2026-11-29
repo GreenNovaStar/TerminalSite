@@ -35,3 +35,13 @@ describe('shell', () => {
     expect(log[log.length - 1]).toBe('whoami');
   });
 });
+
+describe('shell error handling', () => {
+  it('turns a throwing command into an error line', async () => {
+    const bin = await import('../bin');
+    vi.spyOn(bin, 'echo').mockRejectedValue(new Error('boom'));
+    const { setHistory, setCommand } = await run('echo hi');
+    expect(setHistory).toHaveBeenCalledWith('shell: echo: boom');
+    expect(setCommand).toHaveBeenCalledWith('');
+  });
+});

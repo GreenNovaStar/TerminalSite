@@ -1,6 +1,7 @@
 import React from 'react';
 import { History as HistoryInterface } from './interface';
 import { Ps1 } from '../Ps1';
+import { OutputBoundary } from './OutputBoundary';
 
 export const History: React.FC<{ history: Array<HistoryInterface> }> = ({
   history,
@@ -24,7 +25,11 @@ export const History: React.FC<{ history: Array<HistoryInterface> }> = ({
             {entry.output}
           </p>
         ) : (
-          <div className="mb-2">{entry.output}</div>
+          <div className="mb-2">
+            <OutputBoundary command={entry.command}>
+              {entry.output}
+            </OutputBoundary>
+          </div>
         )}
       </div>
     ))}
