@@ -10,13 +10,15 @@ export const useHistory = (defaultValue: Array<History>) => {
     history,
     command,
     lastCommandIndex,
-    setHistory: (value: string | React.ReactNode) =>
-      setHistory([
-        ...history,
+    // Functional update so several entries added in one tick (banner plus a
+    // deep-linked command) don't overwrite each other.
+    setHistory: (value: string | React.ReactNode, entryCommand = command) =>
+      setHistory((previous) => [
+        ...previous,
         {
-          id: history.length,
+          id: previous.length,
           date: new Date(),
-          command,
+          command: entryCommand,
           output: value,
         },
       ]),

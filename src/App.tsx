@@ -3,6 +3,8 @@ import { Input } from './components/input';
 import { useHistory } from './components/history/hook';
 import { History } from './components/history/History';
 import { banner } from './utils/bin';
+import { getDeepLinkCommand } from './utils/deepLink';
+import { shell } from './utils/shell';
 
 const App = () => {
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -17,11 +19,24 @@ const App = () => {
     setLastCommandIndex,
   } = useHistory([]);
 
-  const init = React.useCallback(() => setHistory(banner()), []);
+  // StrictMode runs effects twice in dev; history appends, so guard it.
+  const initialized = React.useRef(false);
 
   React.useEffect(() => {
-    init();
-  }, [init]);
+    if (initialized.current) return;
+    initialized.current = true;
+
+    setHistory(banner(), '');
+    const linked = getDeepLinkCommand(window.location.search);
+    if (linked) {
+      shell(
+        linked,
+        (output) => setHistory(output, linked),
+        clearHistory,
+        setCommand,
+      );
+    }
+  }, []);
 
   React.useEffect(() => {
     if (inputRef.current) {
