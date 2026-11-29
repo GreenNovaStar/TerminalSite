@@ -205,7 +205,7 @@ export const duckduckgo = async (args: string[]): Promise<string> => {
 export const echo = async (args: string[]): Promise<string> => args.join(' ');
 
 export const whoami = async (args: string[]): Promise<string> =>
-  `${config.ps1_username}`;
+  config.ps1_username;
 
 export const ls = async (args: string[]): Promise<string> => `a
 bunch

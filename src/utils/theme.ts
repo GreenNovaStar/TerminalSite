@@ -14,7 +14,7 @@ export const applyTheme = (name: string): boolean => {
 
   const root = document.documentElement;
   const mode = root.classList.contains('dark') ? 'dark' : 'light';
-  const colors = theme[mode as 'light' | 'dark'];
+  const colors = theme[mode];
 
   Object.keys(colors).forEach((key) => {
     root.style.setProperty(

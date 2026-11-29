@@ -1,8 +1,8 @@
 import React from 'react';
 import { History } from './interface';
 
-export const useHistory = (defaultValue: Array<History>) => {
-  const [history, setHistory] = React.useState<Array<History>>(defaultValue);
+export const useHistory = (defaultValue: History[]) => {
+  const [history, setHistory] = React.useState<History[]>(defaultValue);
   const [command, setCommand] = React.useState<string>('');
   const [lastCommandIndex, setLastCommandIndex] = React.useState<number>(0);
 

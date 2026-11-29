@@ -3,7 +3,7 @@ import { History as HistoryInterface } from './interface';
 import { Ps1 } from '../Ps1';
 import { OutputBoundary } from './OutputBoundary';
 
-export const History: React.FC<{ history: Array<HistoryInterface> }> = ({
+export const History: React.FC<{ history: HistoryInterface[] }> = ({
   history,
 }) => (
   <>

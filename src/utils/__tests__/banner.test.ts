@@ -3,7 +3,7 @@ import { banner } from '../bin/commands';
 
 // jsdom has no matchMedia, so provide one.
 const setWide = (wide: boolean) => {
-  vi.stubGlobal('matchMedia', () => ({ matches: wide } as MediaQueryList));
+  vi.stubGlobal('matchMedia', () => ({ matches: wide }) as MediaQueryList);
 };
 
 afterEach(() => {
