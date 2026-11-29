@@ -5,6 +5,17 @@ import { shell } from '../utils/shell';
 import { handleTabCompletion } from '../utils/tabCompletion';
 import { Ps1 } from './Ps1';
 
+interface InputProps {
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  command: string;
+  lastCommandIndex: number;
+  setCommand: React.Dispatch<React.SetStateAction<string>>;
+  setHistory: (value: string | React.ReactNode) => void;
+  setLastCommandIndex: React.Dispatch<React.SetStateAction<number>>;
+  clearHistory: () => void;
+}
+
 export const Input = ({
   inputRef,
   containerRef,
@@ -14,7 +25,7 @@ export const Input = ({
   setHistory,
   setLastCommandIndex,
   clearHistory,
-}) => {
+}: InputProps) => {
   const onSubmit = async (event: React.KeyboardEvent<HTMLInputElement>) => {
     // Read from the session log, not on-screen history, so `clear` keeps recall.
     const commands = getCommandHistory();
@@ -40,7 +51,7 @@ export const Input = ({
       event.preventDefault();
       setLastCommandIndex(0);
       await shell(command, setHistory, clearHistory, setCommand);
-      containerRef.current.scrollTo(0, containerRef.current.scrollHeight);
+      containerRef.current?.scrollTo(0, containerRef.current.scrollHeight);
     }
 
     if (event.key === 'ArrowUp') {

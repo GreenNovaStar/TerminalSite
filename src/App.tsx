@@ -8,7 +8,7 @@ import { shell } from './utils/shell';
 
 const App = () => {
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const containerRef = React.useRef(null);
+  const containerRef = React.useRef<HTMLDivElement>(null);
   const {
     history,
     command,

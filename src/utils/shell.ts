@@ -2,6 +2,12 @@ import React from 'react';
 import * as bin from './bin';
 import { recordCommand } from './commandHistory';
 
+type Command = (args: string[]) => React.ReactNode | Promise<React.ReactNode>;
+
+// The bin module is the command table; view it as one so names typed by the
+// user can index it.
+const commands = bin as unknown as Record<string, Command>;
+
 export const shell = async (
   command: string,
   setHistory: (value: string | React.ReactNode) => void,
@@ -19,13 +25,13 @@ export const shell = async (
     clearHistory();
   } else if (command === '') {
     setHistory('');
-  } else if (Object.keys(bin).indexOf(args[0]) === -1) {
+  } else if (!Object.hasOwn(commands, args[0])) {
     setHistory(
       `shell: command not found: ${args[0]}. Try 'help' to get started.`,
     );
   } else {
     try {
-      const output = await bin[args[0]](args.slice(1));
+      const output = await commands[args[0]](args.slice(1));
       setHistory(output);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
