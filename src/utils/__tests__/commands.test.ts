@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import axios from 'axios';
 import { cowsay, duckduckgo, google, help } from '../bin/commands';
 import { weather } from '../bin/api_commands';
 
@@ -33,15 +32,33 @@ describe('cowsay', () => {
 
 describe('weather', () => {
   it('returns a string instead of the error object on failure', async () => {
-    vi.spyOn(axios, 'get').mockRejectedValue(new Error('offline'));
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     const output = await weather(['new', 'york']);
     expect(typeof output).toBe('string');
     expect(output).toMatch(/could not fetch/);
   });
 
   it('joins words with + for wttr.in', async () => {
-    const get = vi.spyOn(axios, 'get').mockResolvedValue({ data: 'sunny' });
+    const get = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response('sunny', { status: 200 }));
     expect(await weather(['new', 'york'])).toBe('sunny');
     expect(get.mock.calls[0][0]).toBe('https://wttr.in/new+york?ATm');
+  });
+});
+
+describe('weather status handling', () => {
+  it('reports unknown locations on 404', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response('', { status: 404 }),
+    );
+    expect(await weather(['atlantis'])).toMatch(/unknown location 'atlantis'/);
+  });
+
+  it('reports a generic failure on other error statuses', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response('', { status: 503 }),
+    );
+    expect(await weather(['paris'])).toMatch(/could not fetch/);
   });
 });
